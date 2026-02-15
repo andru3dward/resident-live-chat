@@ -1,0 +1,55 @@
+<div class="container">
+	@if( !isLoggedIn() ) {
+		<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+			<div class="card align-middle" style="max-width:300px">
+				<div class="card-body text-center">
+					<div class="form-group mb-3">
+						<label for="username" class="mb-2">Nume proprietar</label>
+						<input type="text" class="form-control" id="username" [(ngModel)]="userName" placeholder="ex: „Andrei”, „Maria”">
+					</div>
+					<button type="submit" class="btn btn-primary align-center w-100" (click)="login()">Conecteaza-te</button>
+				</div>
+			</div>
+		</div>
+	}
+	@else
+	{
+		<div class="card flex-fill" style="height:90vh;margin-top:5vh">
+			<div class="card-body" style="overflow-x: auto;">
+				@for( msg of ws.messages(); track $index ) {
+					<div
+						class="chat-message"
+						[ngClass]="{
+							'chat-message-system': msg.isSystem,
+							'chat-message-me ms-auto': !msg.isSystem && msg.username === userName(),
+							'me-auto': !msg.isSystem && msg.username !== userName()
+						}"
+					>
+						@if( !msg.isSystem ) {
+							<span class="d-flex bold">
+								{{ msg.username }}
+								@if( msg.username === userName() )
+								{
+									(Tu)
+								}
+							</span>
+						}
+						<span [ngClass]="{'d-flex': !msg.isSystem}">
+							{{ msg.message }}
+						</span>
+						@if( !msg.isSystem ) {
+							<div class="text-end small text-muted">{{ msg.time | date: 'H:mm' }}</div>
+						}
+					</div>
+				}
+			</div>
+
+			<div class="card-footer">
+				<div class="input-group">
+					<input type="text" class="form-control" [(ngModel)]="userMessage" placeholder="Mesaj">
+					<button class="btn btn-primary" (click)="sendMessage()">Trimite</button>
+				</div>
+			</div>
+		</div>
+	}
+</div>

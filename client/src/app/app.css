@@ -1,0 +1,19 @@
+.chat-message {
+	max-width:75%;
+	background-color: rgba(172, 172, 172, 0.1);
+	border-radius: 6px;
+	border: 1px solid #8d8d8d;
+	margin-bottom: 6px;
+	padding: 6px;
+}
+
+.chat-message-me {
+	background-color: rgb(47 179 68 / 10%);
+}
+
+.chat-message-system {
+	border: none;
+	background: unset;
+	max-width: unset;
+	text-align: center;
+}
